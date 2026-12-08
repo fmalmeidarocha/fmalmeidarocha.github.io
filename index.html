@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francisco Rocha</title>
+  <meta name="description" content="Francisco Rocha: cientista de dados e marketeer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!--
+    ============================================================
+    COMO EDITAR ESTE FICHEIRO
+    - Tudo está neste único ficheiro.
+    - CORES e FONTES: muda as variáveis em ":root" logo abaixo.
+    - TEXTO, EMAIL e BOTÕES: estão no <body>, marcados com comentários.
+    - FOTO: imagem "foto.jpg" na mesma pasta.
+    - Para pedir a uma IA: cola este ficheiro inteiro e diz, por
+      exemplo, "acrescenta um botão para o Instagram com o link X
+      e devolve o ficheiro completo".
+    ============================================================
+  -->
+  <style>
+    :root {
+      --fundo: #FFFFFF;           /* cor de fundo */
+      --titulo: #0F1419;          /* cor do título */
+      --texto: #3B4656;           /* cor do texto */
+      --texto-suave: #56585D;     /* cor do email */
+      --botao: #64E0EB;           /* cor dos ícones (LinkedIn, GitHub) */
+      --fonte-titulo: 'Outfit', sans-serif;
+      --fonte-texto: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: var(--fonte-texto);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .cartao {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      max-width: 920px;
+      width: 100%;
+    }
+
+    .foto {
+      width: 270px;
+      height: 326px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      font-family: var(--fonte-titulo);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.2;
+      color: var(--titulo);
+      margin-bottom: 20px;
+    }
+
+    .texto {
+      padding-left: 8px;
+    }
+    .texto p {
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 470px;
+      margin-bottom: 18px;
+    }
+
+    .email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: var(--texto-suave);
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+    .email:hover { color: var(--titulo); }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--botao);
+      text-decoration: none;
+      transition: filter .15s, transform .15s;
+    }
+    .botao:hover { filter: brightness(0.85); transform: translateY(-2px); }
+    .botao svg { width: 36px; height: 36px; fill: currentColor; }
+
+    /* Telemóvel */
+    @media (max-width: 720px) {
+      .cartao { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .foto { width: 100%; max-width: 320px; height: auto; aspect-ratio: 270 / 326; }
+      .texto { padding-left: 0; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="cartao">
+
+    <!-- FOTO -->
+    <img class="foto" src="foto.jpg" alt="Fotografia de Francisco Rocha">
+
+    <div>
+      <!-- TÍTULO -->
+      <h1>Olá, eu sou o Francisco Rocha</h1>
+
+      <div class="texto">
+        <!-- TEXTO DE APRESENTAÇÃO -->
+        <p>Sou um cientista de dados e marketeer. Atualmente, dedico o meu tempo a criar soluções baseadas em dados e a trabalhar em projetos independentes. O que me move é a vontade de combater a desinformação. Adoro condensar grandes quantidades de informação para criar soluções ou conteúdos envolventes e fáceis de assimilar. Se tens um problema por resolver ou uma história para contar através de dados, entra em contacto!</p>
+
+        <!-- EMAIL -->
+        <a class="email" href="mailto:fmalmeidarocha@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          fmalmeidarocha@gmail.com
+        </a>
+
+        <!-- BOTÕES: para acrescentar um, copia um bloco <a class="botao"> ... </a> -->
+        <div class="botoes">
+
+          <a class="botao" href="https://www.linkedin.com/in/fmalmeidarocha/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+
+          <a class="botao" href="https://github.com/fmalmeidarocha" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
