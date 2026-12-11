@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotografia · Francisco Rocha</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Fotografia de Francisco Rocha: retratos, conteúdo e eventos na região de Viseu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!--
+    ============================================================
+    COMO ACRESCENTAR FOTOS
+    1. Põe as fotos na pasta "fotos" (ex.: fotos/retrato-01.jpg).
+       Exporta com ~2000 px no lado maior e menos de 500 KB.
+    2. Mais abaixo, na lista "FOTOS", acrescenta uma linha por foto:
+       { ficheiro: "retrato-01.jpg", categoria: "Retratos", descricao: "Retrato em estúdio" },
+    3. Categorias: escreve sempre igual (ex.: "Retratos"). Os botões
+       de filtro são criados sozinhos a partir das categorias.
+    ============================================================
+  -->
+  <style>
+    :root {
+      --fundo: #FFFFFF;
+      --titulo: #0F1419;
+      --texto: #3B4656;
+      --texto-suave: #56585D;
+      --botao: #64E0EB;
+      --fonte-titulo: 'Outfit', sans-serif;
+      --fonte-texto: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: var(--fonte-texto);
+      padding: 40px 24px 64px;
+    }
+    .pagina { max-width: 1100px; margin: 0 auto; }
+
+    .voltar {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--texto-suave); text-decoration: none;
+      margin-bottom: 28px;
+    }
+    .voltar:hover { color: var(--titulo); }
+
+    h1 {
+      font-family: var(--fonte-titulo); font-weight: 700;
+      font-size: 34px; line-height: 1.2; color: var(--titulo);
+      margin-bottom: 12px;
+    }
+    .intro { font-size: 15px; line-height: 1.75; max-width: 560px; margin-bottom: 14px; }
+    .email {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      color: var(--texto-suave); text-decoration: none; margin-bottom: 28px;
+    }
+    .email:hover { color: var(--titulo); }
+
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filtro {
+      font: 500 13px var(--fonte-texto); color: var(--texto);
+      background: none; border: 1px solid #D9DDE3; border-radius: 999px;
+      padding: 6px 14px; cursor: pointer;
+    }
+    .filtro:hover { border-color: var(--titulo); }
+    .filtro.ativo { background: var(--titulo); border-color: var(--titulo); color: #fff; }
+
+    .galeria { columns: 3 280px; column-gap: 16px; }
+    .galeria figure { break-inside: avoid; margin-bottom: 16px; cursor: zoom-in; }
+    .galeria img {
+      width: 100%; display: block; border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: transform .2s;
+    }
+    .galeria figure:hover img { transform: translateY(-2px); }
+    .vazio { font-size: 14px; color: var(--texto-suave); }
+
+    /* Foto em grande */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(10, 12, 15, 0.94);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; z-index: 10;
+    }
+    .lightbox.aberto { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 4px; }
+    .lightbox p {
+      position: absolute; bottom: 20px; left: 0; right: 0;
+      text-align: center; color: #C9CDD3; font-size: 13px;
+    }
+    .lb-btn {
+      position: absolute; background: none; border: 0; color: #fff;
+      font-size: 34px; cursor: pointer; padding: 12px; opacity: .8;
+    }
+    .lb-btn:hover { opacity: 1; }
+    .lb-fechar { top: 8px; right: 12px; }
+    .lb-ant { left: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-seg { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 28px; }
+      .galeria { column-gap: 10px; }
+      .galeria figure { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pagina">
+    <a class="voltar" href="./">← Francisco Rocha</a>
+
+    <!-- TÍTULO E TEXTO -->
+    <h1>Fotografia</h1>
+    <p class="intro">Retratos, conteúdo para negócios e eventos na região de Viseu. Se precisas de fotografias para ti ou para a tua marca, fala comigo.</p>
+
+    <!-- EMAIL -->
+    <a class="email" href="mailto:fmalmeidarocha@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      fmalmeidarocha@gmail.com
+    </a>
+
+    <div class="filtros" id="filtros"></div>
+    <div class="galeria" id="galeria"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-btn lb-fechar" id="lb-fechar" aria-label="Fechar">×</button>
+    <button class="lb-btn lb-ant" id="lb-ant" aria-label="Anterior">‹</button>
+    <img id="lb-img" alt="">
+    <button class="lb-btn lb-seg" id="lb-seg" aria-label="Seguinte">›</button>
+    <p id="lb-texto"></p>
+  </div>
+
+  <script>
+    // ================= FOTOS =================
+    // Uma linha por foto. Os ficheiros ficam na pasta "fotos".
+    const FOTOS = [
+      // { ficheiro: "retrato-01.jpg", categoria: "Retratos", descricao: "Retrato em estúdio" },
+      // { ficheiro: "produto-01.jpg", categoria: "Conteúdo", descricao: "Fotografia de produto" },
+      // { ficheiro: "evento-01.jpg",  categoria: "Eventos",  descricao: "Casamento em Viseu" },
+    ];
+    // =========================================
+
+    const galeria = document.getElementById('galeria');
+    const filtros = document.getElementById('filtros');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTexto = document.getElementById('lb-texto');
+    let visiveis = [], atual = 0;
+
+    function mostrar(categoria) {
+      visiveis = categoria === 'Todas' ? FOTOS : FOTOS.filter(f => f.categoria === categoria);
+      galeria.innerHTML = '';
+      if (!visiveis.length) {
+        galeria.innerHTML = '<p class="vazio">Fotografias em breve.</p>';
+        return;
+      }
+      visiveis.forEach((f, i) => {
+        const fig = document.createElement('figure');
+        const img = document.createElement('img');
+        img.src = 'fotos/' + f.ficheiro;
+        img.alt = f.descricao || f.categoria || 'Fotografia';
+        img.loading = 'lazy';
+        fig.appendChild(img);
+        fig.addEventListener('click', () => abrir(i));
+        galeria.appendChild(fig);
+      });
+      document.querySelectorAll('.filtro').forEach(b =>
+        b.classList.toggle('ativo', b.dataset.cat === categoria));
+    }
+
+    const categorias = [...new Set(FOTOS.map(f => f.categoria).filter(Boolean))];
+    if (categorias.length > 1) {
+      ['Todas', ...categorias].forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'filtro';
+        b.textContent = c;
+        b.dataset.cat = c;
+        b.addEventListener('click', () => mostrar(c));
+        filtros.appendChild(b);
+      });
+    }
+
+    function abrir(i) {
+      atual = (i + visiveis.length) % visiveis.length;
+      const f = visiveis[atual];
+      lbImg.src = 'fotos/' + f.ficheiro;
+      lbImg.alt = f.descricao || 'Fotografia';
+      lbTexto.textContent = f.descricao || '';
+      lb.classList.add('aberto');
+    }
+    function fechar() { lb.classList.remove('aberto'); }
+
+    document.getElementById('lb-fechar').onclick = fechar;
+    document.getElementById('lb-ant').onclick = e => { e.stopPropagation(); abrir(atual - 1); };
+    document.getElementById('lb-seg').onclick = e => { e.stopPropagation(); abrir(atual + 1); };
+    lb.addEventListener('click', e => { if (e.target === lb) fechar(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('aberto')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowLeft') abrir(atual - 1);
+      if (e.key === 'ArrowRight') abrir(atual + 1);
+    });
+
+    mostrar('Todas');
+  </script>
+
+</body>
+</html>
